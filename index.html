@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapZone – Photo Upload &amp; Preview Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo" aria-label="SnapZone">
+      <span class="logo-mark"><i></i></span>SnapZone
+    </div>
+    <button id="themeBtn" class="ghost" type="button" aria-label="Toggle dark mode">Dark mode</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Drop it. See it.<br>Keep it.</h1>
+      <p class="lead">Add photos and preview them instantly. Nothing leaves your device.</p>
+
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple>
+        <span class="dz-title">Drag photos here or <u>browse</u></span>
+        <span class="dz-hint">JPG, PNG, GIF or WEBP · up to 5 MB each</span>
+        <span class="bar"><span id="barFill"></span></span>
+      </label>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div><b id="statCount">0</b><span>photos</span></div>
+      <div><b id="statSize">0 KB</b><span>total size</span></div>
+      <div><b id="statRejected">0</b><span>rejected</span></div>
+    </section>
+
+    <section class="toolbar">
+      <h2>Gallery</h2>
+      <div class="tools">
+        <label>Sort
+          <select id="sortSel">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="name">Name A–Z</option>
+            <option value="size">Largest first</option>
+          </select>
+        </label>
+        <button id="clearBtn" class="ghost danger" type="button">Clear all</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery" aria-label="Photo gallery"></section>
+    <p id="empty" class="empty">No photos yet. Drop a few above to start your gallery.</p>
+  </main>
+
+  <dialog id="lightbox">
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption>
+        <div><strong id="lbName"></strong><span id="lbMeta"></span></div>
+        <div class="lb-actions">
+          <a id="lbDownload" class="ghost" download>Download</a>
+          <button id="lbDelete" class="ghost danger" type="button">Delete</button>
+          <button id="lbClose" class="ghost" type="button">Close</button>
+        </div>
+      </figcaption>
+    </figure>
+    <button id="lbPrev" class="nav prev" type="button" aria-label="Previous photo">‹</button>
+    <button id="lbNext" class="nav next" type="button" aria-label="Next photo">›</button>
+  </dialog>
+
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
